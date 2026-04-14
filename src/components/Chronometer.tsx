@@ -15,9 +15,10 @@ export default function Chronometer({ daysOut, maxDays = 90 }: ChronometerProps)
   const cx = 150;
   const cy = 150;
 
-  // Needle rotation: 0 days → -90° (top), maxDays → +180° (left), 270° sweep clockwise.
+  // Needle rotation: the needle path points UP by default. Rotate(0) = 12 o'clock = 0 days.
+  // Rotate(270) = 9 o'clock = maxDays. Sweep clockwise through 3-6-9.
   const clamped = Math.max(0, Math.min(maxDays, daysOut));
-  const needleAngle = -90 + (clamped / maxDays) * 270;
+  const needleAngle = (clamped / maxDays) * 270;
 
   const displayDays = Math.max(0, daysOut);
 
